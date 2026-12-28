@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wolke 8</title>
+  <meta name="description" content="Aktuelles Wetter und 7-Tage-Vorhersage">
+  <meta name="theme-color" content="#4a90d9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wolke 8">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stempelkarte.css">
+  <link rel="stylesheet" href="weltwahl.css">
+</head>
+<body>
+  <!-- Startbildschirm mit zufälligem Claim -->
+  <div id="intro" class="intro" aria-live="polite">
+    <div class="intro-icons" aria-hidden="true">
+      <span>☀️</span><span>🌧️</span><span>⚡</span><span>❄️</span><span>🌪️</span><span>🌈</span>
+    </div>
+    <h1 class="intro-titel" id="intro-titel"></h1>
+    <p class="intro-claim" id="intro-claim"></p>
+    <div class="intro-pico" id="intro-pico" aria-hidden="true"></div>
+    <p class="intro-skip">Tippen zum Überspringen</p>
+  </div>
+
+  <main class="app">
+    <header>
+      <h1 class="app-titel" id="app-titel">Wolke 8</h1>
+      <p class="app-claim" id="app-claim"></p>
+      <form id="suche" autocomplete="off">
+        <input id="stadt" type="text" placeholder="Stadt eingeben, z. B. Berlin" required>
+        <button type="submit">Suchen</button>
+      </form>
+      <div class="kopf-links">
+        <button id="standort" type="button" class="link">📍 Meinen Standort verwenden</button>
+        <button id="ueberrasch-knopf" type="button" class="link">🎲 Überrasch mich</button>
+        <button id="reisepass-knopf" type="button" class="link" data-pass-knopf hidden>📘 Reisepass</button>
+      </div>
+      <button id="stempel-knopf" type="button" class="stempel-knopf">Meine Stempelkarte</button>
+    </header>
+
+    <section id="pico" class="pico" aria-label="Pico"></section>
+
+    <!-- Knöpfe zum Aussuchen der Karte (weltwahl.js) -->
+    <section id="weltwahl" class="weltwahl" aria-label="Karte aussuchen"></section>
+
+    <!-- Picos Weltkarte: Wetter anderswo -->
+    <section id="weltkarte" class="weltkarte" aria-label="Weltkarte: Wetter anderswo" hidden>
+      <svg viewBox="0 0 680 460" role="img"></svg>
+      <div class="wk-vorschau" hidden>
+        <p class="wk-vorschau-titel"></p>
+        <div class="vorhersage"></div>
+      </div>
+      <div class="wk-leiste">
+        <p class="wk-status" role="status"></p>
+        <button type="button" class="wk-pass" data-pass-knopf hidden>📘 Reisepass</button>
+        <button type="button" class="wk-zu">✕ Karte schließen</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section id="aktuell" class="karte" hidden>
+      <div class="ort" id="ort"></div>
+      <div class="jetzt">
+        <span class="symbol" id="symbol"></span>
+        <span class="temp" id="temp"></span>
+      </div>
+      <div class="beschreibung" id="beschreibung"></div>
+      <dl class="details">
+        <div><dt>Gefühlt</dt><dd id="gefuehlt"></dd></div>
+        <div><dt>Luftfeuchte</dt><dd id="feuchte"></dd></div>
+        <div><dt>Wind</dt><dd id="wind"></dd></div>
+        <div><dt>Niederschlag</dt><dd id="niederschlag"></dd></div>
+      </dl>
+    </section>
+
+    <section id="vorhersage" class="vorhersage" hidden></section>
+
+    <dialog id="reisepass" class="reisepass" aria-label="Reisepass"></dialog>
+
+    <!-- Stempelkarte: das Wettertagebuch zum Selberstempeln (stempelkarte.js) -->
+    <dialog id="stempelkarte" class="stempelkarte" aria-label="Meine Stempelkarte"></dialog>
+
+    <footer>Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+  </main>
+  <script src="gonzo-dialoge.js"></script>
+  <script src="saetze/maerchen.js"></script>
+  <script src="saetze/bunker.js"></script>
+  <script src="saetze/geschichte.js"></script>
+  <script src="saetze/extrem.js"></script>
+  <script src="saetze/kurios.js"></script>
+  <script src="saetze/versteck.js"></script>
+  <script src="gonzo.js"></script>
+  <script src="data/weltkarte.js"></script>
+  <script src="reisewelten.js"></script>
+  <script src="reisepass.js"></script>
+  <script src="stempelkarte.js"></script>
+  <script src="app.js"></script>
+  <script src="weltkarte.js"></script>
+  <script src="weltwahl.js"></script>
+</body>
+</html>

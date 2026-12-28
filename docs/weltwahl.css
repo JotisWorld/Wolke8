@@ -1,0 +1,18 @@
+/* ---------- Weltwahl: kleine runde Knöpfe über der Weltkarte ---------- */
+.weltwahl { margin: 0 0 1.1rem; scroll-margin-top: .5rem; }
+.weltwahl h2 { margin: 0 0 .5rem; font: 700 1.2rem "Fredoka Karte", system-ui, sans-serif; }
+.ww-liste { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; }
+.ww-liste button {
+  display: grid; justify-items: center; gap: .3rem; padding: 0; background: none; color: var(--thema-fg); box-shadow: none; border-radius: 14px;
+  font: 600 .95rem "Fredoka Karte", system-ui, sans-serif;
+}
+.ww-liste span {
+  display: grid; place-items: center; width: 62px; height: 62px; font-size: 2rem; line-height: 1;
+  border: 3px solid #1e1e3f; border-radius: 50%; box-shadow: 3px 3px 0 #1e1e3f; transition: transform .15s;
+}
+.ww-liste button:hover { filter: none; }
+.ww-liste button:hover span { transform: translateY(-3px); }
+.ww-liste button[aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.ww-liste button[aria-pressed=true] span { transform: scale(1.1); outline: 4px solid #fff; }
+.ww-liste button:focus-visible { outline: 4px solid #1e1e3f; outline-offset: 3px; }
+@media (max-width: 460px) { .ww-liste button { font-size: .8rem; } .ww-liste span { width: 48px; height: 48px; font-size: 1.55rem; } }
