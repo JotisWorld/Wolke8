@@ -3,7 +3,7 @@
 // - Wetterdaten werden immer frisch geladen; ohne Internet wird der
 //   zuletzt geladene Stand angezeigt.
 
-const VERSION = "wolke8-4";
+const VERSION = "wolke8-5";
 const APP_CACHE = `wolke8-app-${VERSION}`;
 const DATEN_CACHE = "wolke8-daten";
 

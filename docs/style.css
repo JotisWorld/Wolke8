@@ -584,3 +584,38 @@ footer a { color: var(--thema-fg); font-weight: 700; }
   .wk-stempel { animation: none; transform: rotate(-6deg); }
   .rp-frisch, .gz-a-neu { animation: none; }
 }
+
+/* ---------- Picos Namensschild ---------- */
+.pico-name {
+  width: max-content;
+  margin: .1rem auto 0;
+  padding: .1rem .8rem .15rem;
+  background: #fff;
+  color: #1e1e3f;
+  border: 3px solid #1e1e3f;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #1e1e3f;
+  font: 700 1.15rem "Fredoka Karte", system-ui, sans-serif;
+}
+.rp-passbild .pico-name { display: none; } /* im Pass steht der Name daneben */
+
+/* ---------- Alle Orte unter der Karte ---------- */
+.wk-punkt { cursor: pointer; }
+.wk-orte { margin-top: 1rem; }
+.wk-orte h3 { margin: 0; font: 700 1.2rem "Fredoka Karte", system-ui, sans-serif; }
+.wk-orte p { margin: .1rem 0 .6rem; }
+.wk-orte div { display: flex; flex-wrap: wrap; gap: .45rem; }
+.wk-orte button {
+  padding: .4rem .75rem;
+  background: #fff;
+  color: #1e1e3f;
+  border: 2px solid #1e1e3f;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 #1e1e3f;
+  font-size: .95rem;
+  font-weight: 600;
+  text-align: left;
+}
+.wk-orte button span { margin-left: .4rem; opacity: .75; white-space: nowrap; }
+.wk-orte button[aria-pressed=true] { background: #1e1e3f; color: #fff; }
+.wk-orte button:focus-visible { outline: 3px solid #1e1e3f; outline-offset: 2px; }

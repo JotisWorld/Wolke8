@@ -217,7 +217,7 @@ const Pico = (() => {
 
   function erstelle(container, stimmung) {
     container.innerHTML = `
-      <div class="pico-figur" data-stimmung="${stimmung}" data-anim="">${SVG}</div>
+      <div class="pico-figur" data-stimmung="${stimmung}" data-anim="">${SVG}<div class="pico-name">Pico</div></div>
       <div class="pico-blase" aria-live="polite"></div>`;
     figur = container.querySelector(".pico-figur");
     blase = container.querySelector(".pico-blase");

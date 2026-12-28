@@ -154,6 +154,7 @@ const Weltkarte = (() => {
   let schilderAbY = 44; // unter dem Titelblock beginnen die Namensschilder
   let aktWelt = "", aktStimmung = "", heimPunkt = [340, 200];
   let reiseLaeuft = false, ueberspringen = false, reiseStart = 0;
+  let alleOrte = [], aktZiele = [], zielPunkte = new Map(); // für die Liste aller Orte
 
   function marke(g, x, y, s = 1) {
     const c = stil.farbe;
@@ -302,12 +303,26 @@ const Weltkarte = (() => {
     });
     mess.remove();
 
+    // Alle übrigen Orte als kleine Punkte – auch sie lassen sich antippen
+    const punkteG = el("g", {}, svg);
+    for (const o of alleOrte) {
+      if (ziele.some((z) => z.name === o.name)) continue;
+      const [x, y] = landPunkt(o);
+      const g = el("g", { class: "wk-punkt", "aria-hidden": "true" }, punkteG);
+      el("title", {}, g).textContent = o.name;
+      el("circle", { cx: x, cy: y, r: 8, fill: "transparent" }, g);
+      el("circle", { cx: x, cy: y, r: 3.2, fill: stil.farbe, stroke: stil.schild, "stroke-width": 1 }, g);
+      g.addEventListener("click", () => reiseZu(o.name));
+    }
+
     const linien = el("g", {}, svg);
     routeG = el("g", {}, svg);
     const pins = el("g", {}, svg);
     fahrzeugG = el("g", {}, svg);
     lupeG = el("g", {}, svg);
+    zielPunkte = new Map();
     ordneSchilder(punkte, hoehe).forEach((p, i) => {
+      zielPunkte.set(p.name, p);
       const verz = `${0.15 + i * 0.16}s`;
       const cx = Math.max(p.lx, Math.min(p.lx + p.w, p.x));
       const cy = p.ly + hoehe / 2 < p.y ? p.ly + hoehe : p.ly;
@@ -320,7 +335,7 @@ const Weltkarte = (() => {
       marke(g, p.x, p.y);
       el("rect", { x: p.lx, y: p.ly, width: p.w, height: hoehe, rx: stil.ecke, fill: stil.schild, stroke: stil.tinte, "stroke-width": weltKey === "extrem" ? 2 : 1.2 }, g);
       el("text", { x: p.lx + 8 * f, y: p.ly + hoehe * 0.7, fill: stil.tinte, style: `font:${fs}px '${stil.font}'` }, g).textContent = p.name;
-      const auswahl = () => reise(p);
+      const auswahl = () => reiseZu(p.name);
       g.addEventListener("click", auswahl);
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); auswahl(); } });
     });
@@ -682,6 +697,43 @@ const Weltkarte = (() => {
     andenkenVerkuenden();
   }
 
+  // ---------- Liste aller Orte unter der Karte ----------
+  function zeigeOrtsliste(weltKey) {
+    const box = bereich.querySelector(".wk-orte");
+    box.innerHTML = "<h3></h3><p></p><div></div>";
+    box.querySelector("h3").textContent = `Alle ${alleOrte.length} Orte auf dieser Karte`;
+    box.querySelector("p").textContent = "Klick auf einen Ort, dann reist Pico dorthin.";
+    const liste = box.querySelector("div");
+    for (const o of alleOrte) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.ort = o.name;
+      b.textContent = o.name;
+      if (o.wetter) {
+        const w = document.createElement("span");
+        w.textContent = `${wetterInfo(o.wetter.code)[1]} ${Math.round(o.wetter.temp)}°`;
+        b.append(w);
+      }
+      b.onclick = () => reiseZu(o.name);
+      liste.append(b);
+    }
+    box.hidden = false;
+  }
+
+  // Zu einem beliebigen Ort reisen. Ist er nicht unter den 5 Schildern,
+  // bekommt er eins (dafür fällt das letzte weg).
+  function reiseZu(name) {
+    if (reiseLaeuft) return;
+    if (!zielPunkte.has(name)) {
+      const ort = alleOrte.find((o) => o.name === name);
+      aktZiele = mitAbstand([ort, ...aktZiele]);
+      zeichne(aktWelt, aktZiele);
+    }
+    bereich.querySelectorAll(".wk-orte button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ort === name));
+    svg.scrollIntoView({ behavior: keineBewegung() ? "auto" : "smooth", block: "center" });
+    reise(zielPunkte.get(name));
+  }
+
   // ---------- Öffnen / Schließen ----------
   async function oeffne({ stimmung, heim, welt: wunsch }) {
     bereich = document.getElementById("weltkarte");
@@ -689,6 +741,7 @@ const Weltkarte = (() => {
     const status = bereich.querySelector(".wk-status");
     bereich.hidden = false;
     bereich.querySelector(".wk-vorschau").hidden = true;
+    bereich.querySelector(".wk-orte").hidden = true;
     svg.innerHTML = "";
     const weltKey = wunsch || reiseweltFuer(stimmung);
     const welt = REISEWELTEN[weltKey];
@@ -716,7 +769,10 @@ const Weltkarte = (() => {
       });
     }
     await document.fonts.load(`16px '${STILE[weltKey].font}'`).catch(() => {});
+    alleOrte = welt.orte.map((o, i) => ({ ...o, wetter: wetter ? wetter[i] : null }));
+    aktZiele = ziele;
     zeichne(weltKey, ziele);
+    zeigeOrtsliste(weltKey);
     status.textContent = wetter ? "" : "Wetter gerade nicht erreichbar – Pico hat geraten.";
     return { weltKey, ziele };
   }
